@@ -191,8 +191,9 @@ def test_xbased_installed(station: Station) -> None:
 
 
 def test_supermodel_seeded(station: Station) -> None:
-    """Startup seeds the controller INI and links the release's game list and art into the data root."""
+    """The window rule ships; startup seeds the controller INI and links the release's game list and art."""
     data = "/config/.local/share/supermodel"
+    station.exec("test", "-r", "/etc/xdg/labwc/rc.xml")
     # Before the wrapper runs: Supermodel writes its stock INI when there is none.
     station.exec("cmp", "/defaults/Supermodel.ini", f"{data}/Config/Supermodel.ini")
     for bmp in ("p1crosshair.bmp", "p2crosshair.bmp"):
